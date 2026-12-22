@@ -25,6 +25,10 @@ on gaussian **and on both real bridges** (Studyforrest ds000113 + CC-film). Arte
 `reports/e1_b2_dimensional_mine_{studyforrest,ccfilm}.json`,
 `scripts/spikes/e1_b2_dimensional_mine.py`, `scripts/spikes/e1_b2_full_sonde.py`.
 
+> **Annotation (2026-12-23)** — the outcome above predates the current status of B-2.
+> [README.md](README.md) (status table, row **B-2**; line 63 at commit eb86727) reads:
+> "**Non-test / not measurable** (decision of 2026-11-07, issue #24): non-test on the Gaussian world and the CC-film bridge (regime that does not learn the task, ADR-0024); not measurable on the Studyforrest bridge (single-class probe, erratum 12, issue #77; the class-stratified probe fails the learning gate on 10/10 seeds, closed 2026-11-06, ADR-0019 E1.3c-ter); reported in a section of the methods note, with no TOST."
+
 ## E2 — Re-derive the sample-size criterion N ≳ f(dim)  [analysis]  — **DONE (ADR-0019)**
 **Why**: replace "n≥128" with a dimensionally-grounded bound. MI/entropy estimation needs
 N growing with effective dimensionality (plug-in: N ≫ alphabet size; k-NN/MINE: N scaling
