@@ -102,8 +102,9 @@ class CrossModalTransducer(nn.Module):
     """Directed-edge MLP that translates source-modality hidden states
     into target-modality hidden states (P3).
 
-    A 2-hidden-layer MLP `(d_hidden -> d_hidden -> d_hidden)` with
-    0/1 gating controlled by the caller at each forward call. When
+    A one-hidden-layer MLP `(d_hidden -> d_hidden -> d_hidden)`: two
+    linear layers with one ReLU between them, with 0/1 gating
+    controlled by the caller at each forward call. When
     `active=False`, forward returns the input unchanged (identity fallback).
 
     Activation policy per spec §4.3: `active = (gate[source] < 0.1 AND
