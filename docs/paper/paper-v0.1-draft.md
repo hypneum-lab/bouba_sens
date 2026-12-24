@@ -6,7 +6,7 @@
 **Companion artefacts.**
 - Repository : `github.com/hypneum-lab/bouba_sens` (tag `v0.5.4`)
 - Protocol dep : `github.com/hypneum-lab/nerve-wml` (tag `v1.5.3`, DOI `10.5281/zenodo.19680058`)
-- Pre-registration : OSF `10.17605/OSF.IO/Q6JYN` (locked 2026-04-19, amendment v0.6 2026-04-22)
+- Pre-registration : local, git-dated (design spec commit `87f723f`, 2026-04-20; amendments v0.4–v0.6 drafted as OSF amendments, never filed on OSF). No bouba_sens hypothesis is registered on OSF: `10.17605/OSF.IO/Q6JYN` covers dream-of-kiki H1–H4 only (issue #20)
 - ADRs : `docs/adr/0004..0017` record every verdict, retraction, and scope change inline with its grid commit.
 
 > **Superseded draft (note added 2026-10-25).** The LaTeX manuscript
@@ -43,8 +43,8 @@ proprioception). The B-2 null below holds on the CC-film bridge and the
 Gaussian world; on the Studyforrest bridge the measurement is not
 conclusive (single-class probe, issue #77; a stratified rerun does not
 pass the learning gate). Thresholds
-(0.05 / 0.10 / 0.02) are frozen by OSF registration
-`10.17605/OSF.IO/Q6JYN` before the evaluation campaign.
+(0.05 / 0.10 / 0.02) are locked in git before the evaluation campaign
+(design spec 2026-04-20, commit `87f723f`; not registered on OSF).
 
 Across 9 grids (150 cells each, 5 seeds × 5 modalities × 2
 timings × 3 SNRs) and 19 ADRs, we report:
@@ -127,7 +127,7 @@ No pre-registered computational benchmark currently tests whether a given archit
 | B-2 | `me3_delta = MI_post - MI_pre` | > 0.10 | Informational migration |
 | B-3 | `max off-diag` of 5×5 perf-matrix asymmetry | > 0.02 | Bouba/kiki structural asymmetry |
 
-All three thresholds are frozen by the OSF pre-registration and are not revisited in this paper.
+All three thresholds are locked in git (design spec 2026-04-20, commit `87f723f`; not registered on OSF) and are not revisited in this paper.
 
 ### 1.3 Structure
 
@@ -1039,8 +1039,8 @@ track (Vanschoren & Yeung 2021) and Gebru et al. (2018) *Datasheets
 for Datasets* pushed the field towards transparent dataset reporting;
 pre-registration is a separate practice that the datasheets article
 does not discuss (arXiv:1803.09010v8, p. 1-11).
-bouba_sens follows the OSF locked-threshold protocol (registration
-`10.17605/OSF.IO/Q6JYN`): the 0.05 / 0.10 / 0.02 thresholds for
+bouba_sens follows a locked-threshold protocol (local, git-dated, design
+spec 2026-04-20, commit `87f723f`; not registered on OSF): the 0.05 / 0.10 / 0.02 thresholds for
 B-1 / B-2 / B-3 are frozen before the 9-grid evaluation campaign
 and are not revisited by any ADR in this paper, including the
 retraction in §5.9.
@@ -1116,13 +1116,14 @@ and say nothing about nerve biophysics per se.
   budget ≈ 8 h on an M3 Ultra.
 
 **Pre-registration fidelity.**
-- OSF registration `10.17605/OSF.IO/Q6JYN` locks the three
+- The local, git-dated design spec (commit `87f723f`, 2026-04-20;
+  not registered on OSF) locks the three
   thresholds `(0.05, 0.10, 0.02)`; they do not change across
   ADRs 0004 → 0017.
 - Every decision (verdict, retraction, scope narrowing) is recorded
   inline in a dated ADR with the grid commit and aggregate artefact
   path, and cross-referenced in §5.x.
-- OSF amendment v0.6 covers the Sprint 10–17 hyperparameter
+- Amendment v0.6 (drafted as an OSF amendment, never filed on OSF) covers the Sprint 10–17 hyperparameter
   additions (`constellation_lock_after`, `transducer_gating`,
   `gumbel_tau`, `codebook_lock_after`, `transducer_gating_schedule`,
   `transducer_gating_target`, Me3 MINE estimator). The amendment is
