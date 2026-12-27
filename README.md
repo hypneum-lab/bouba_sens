@@ -528,3 +528,7 @@ MIT (code) + CC-BY-4.0 (docs). See `LICENSE`.
 ## Citation
 
 See `CITATION.cff`.
+
+## Reprise par un agent
+
+La [note de reprise](docs/hypneum-agent-handoff-2026-12-27.md) rappelle les statuts B-1/B-2/B-3, les règles de reproduction des rapports et les limites à conserver.
