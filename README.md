@@ -55,8 +55,11 @@ status table later in this section includes decisions through 2026-11-07.
 **§5.5 B-1 dose-response signature requires reformulation.** The
 N9 Q3+ 10-seed re-run with the correct test (quadratic regression
 over LOCK_AFTER) returned **sign p = 0.62**, paired t-test
-**p = 0.28** — verdict **FINAL Retract** per the Q3 decision criteria in the
-git-dated specification. The earlier Q3 INTERIM verdict had used a
+**p = 0.28** — verdict **FINAL Retract** recorded in
+[ADR-0019a](docs/adr/0019-multi-seed-q3-retract.md) on 2026-05-11.
+The [Q3 milestone](docs/milestones/q3-amedi-seeds-2026-05-10.md)
+specified the original decision criteria on 2026-05-10.
+The earlier Q3 INTERIM verdict had used a
 Jonckheere-Terpstra test which the critic v2 review correctly
 flagged as the wrong test for a non-monotone (peaked) hypothesis ;
 fixing that and adding 5 more seeds collapsed the qualitative
