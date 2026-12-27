@@ -23,12 +23,15 @@ late blindness (Amedi 2007, Merabet 2010, Heimler & Amedi 2020).
 
 ## Current scientific reading (2026-12-26)
 
+**TMLR submission: BLOCKED** under ADR-0019 and ADR-0024; the critic-review
+gate remains open.
+
 The thresholds for B-1, B-2 and B-3 were fixed in a local,
 git-dated specification on 2026-04-20. The amendments in
 docs/osf/ were never filed. OSF DOI 10.17605/OSF.IO/Q6JYN
 belongs to dream-of-kiki and covers its H1–H4 hypotheses.
 
-- **B-1:** the Sprint 10 single-seed peak was retracted after the
+- **B-1:** the Sprint 10 seed-0 peak was retracted after the
   10-seed test (sign test p = 0.62; ADR-0019). The later audit
   found the default network does not learn, so its B-1 measurements
   are non-tests in that regime (ADR-0024).
@@ -44,6 +47,8 @@ belongs to dream-of-kiki and covers its H1–H4 hypotheses.
 The entries below retain their dates and describe earlier snapshots.
 
 ## Historical status and errata through 2026-11-07
+
+### 2026-05-11 update — Q3+ FINAL Retract, TMLR submission BLOCKED
 
 
 

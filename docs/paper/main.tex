@@ -40,9 +40,11 @@ B-1 (a congenital versus late-lesion gap), B-2 (post-lesion
 information migration), and B-3 (perceptive/proprioceptive
 asymmetry). Their numerical thresholds were fixed in a
 git-dated specification on 2026-04-20; no \texttt{bouba\_sens}
-hypothesis is registered on OSF. The benchmark examines three
-synthetic worlds and two bridges with complementary real-signal
-channels. Earlier analyses reported a positive single-seed B-1
+hypothesis is registered on OSF. The benchmark includes three
+synthetic worlds, a synthetic Studyforrest mock, and an MIT-BIH ECG
+world using real ECG. Separate bridge analyses use Studyforrest and
+CC-film data with complementary real-signal channels. Earlier analyses
+reported a positive single-seed B-1
 peak and an apparent B-2 migration peak. The B-1 peak did not
 survive multi-seed validation (sign test $p=0.62$; ADR-0019),
 and per-seed analysis found the B-2 peak was zero at every seed
@@ -324,8 +326,10 @@ Section~\ref{sec:sprint14} and the limitations.
 \end{table}
 
 \textbf{Historical thresholds.} B-3 exceeded its threshold in
-all three worlds, while B-1 and B-2 fell below theirs. The learning
-and null-model checks above limit the interpretation of these counts.
+all three worlds, while B-1 and B-2 fell below theirs. These
+historical counts do not account for the later finding that the
+default network fails the learning criterion (ADR-0024), and do not
+establish B-3 beyond the specified null-model checks (ADRs 0014--0015).
 
 \subsection{Out-of-cluster mock (ADR-0008)}
 
@@ -474,7 +478,7 @@ Three regimes emerge from the $4 \times 2$ matrix
         response space; the lock cannot induce a T1/T2 differential.
 \end{enumerate}
 
-None of these four settings reached the proposed B-1 threshold
+None of these four worlds reached the proposed B-1 threshold
 ($\mathrm{me7}>0.05$). On Gaussian, the B-2 estimate changed to
 $-0.0092$. Since the default network did not demonstrate learning
 (ADR-0024), the lock comparison cannot establish either a necessary
@@ -747,7 +751,7 @@ the P1/P2 boundary introduces destructive interference between
 the regimes.
 
 \textbf{Sprint 10--14 synthesis (historical snapshot).} The
-single-seed Sprint 10 grid reported a B-1 value of $+0.0125$ for
+Sprint 10 grid, based on seed 0, reported a B-1 value of $+0.0125$ for
 LOCK=100 with a hard transducer on the 4.5-modal bridge. This did
 not survive the later multi-seed test: the 10-seed sign test gave
 $p=0.62$, and the preregistered subgroup replication lost both
@@ -1458,10 +1462,11 @@ amendment is \emph{additive}; no threshold or metric math changes.
 
 \paragraph{Release.}
 This paper draft has not been submitted to a journal or released as
-an arXiv preprint. The repository status records the TMLR track as
-blocked pending review. The pre-registered
-retraction (Section~\ref{sec:sprint14}, ADR-0017) is presented
-openly rather than hidden: we consider honest null and partial
+an arXiv preprint. The TMLR benchmarks-track submission remains
+\textbf{BLOCKED} under ADR-0019 and ADR-0024; the critic-review gate
+remains open. The Sprint 10 B-1 observation was retracted after the
+multi-seed analysis (Section~\ref{sec:sprint14}, ADR-0019). We present
+that retraction openly rather than hiding it: we consider honest null and partial
 results a feature of the pre-registration protocol, not a
 weakness to be papered over.
 

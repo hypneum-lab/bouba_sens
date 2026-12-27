@@ -4,7 +4,7 @@ Cette note oriente le travail méthodologique. `AGENTS.md`, les ADR et le manusc
 
 ## État à préserver
 
-La soumission TMLR reste bloquée selon ADR-0019 et ADR-0024. B-1 est un non-test dans le régime où le réseau n'apprend pas. B-2 est non testable dans les régimes documentés. B-3 ne doit pas être présenté comme un invariant architectural ou comme un résultat positif sans décision PI. Les affirmations retirées de §5.5 ne doivent pas revenir sous forme d'une tendance ou d'une autre lecture des mêmes cellules.
+La soumission TMLR reste bloquée selon ADR-0019 et ADR-0024. B-1 est un non-test dans le régime où le réseau n'apprend pas. B-2 est un non-test sur le monde gaussien et le pont CC-film dans ce régime, et n'est pas mesurable sur le pont Studyforrest (sonde à classe unique ; la sonde stratifiée par classe échoue au critère d'apprentissage sur 10/10 graines). Pour B-3, l'essai distinct avec réseau apprenant n'a détecté aucune interaction lésion × requête ($p=0.49$) ni asymétrie attribuable à la lésion ; le mock reste non concluant. Ne pas présenter B-3 comme un invariant architectural ni comme un résultat positif. Les affirmations retirées de §5.5 ne doivent pas revenir sous forme d'une tendance ou d'une autre lecture des mêmes cellules.
 
 ## Reprise méthodologique
 
