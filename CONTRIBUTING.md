@@ -1,8 +1,11 @@
 # Contributing to bouba_sens
 
-Pre-registered cross-modal plasticity benchmark of Hypneum Lab. Thresholds
-B-1 >= 0.05, B-2 >= 0.10, B-3 >= 0.02 are locked (OSF amendment v0.6) and
-are not up for discussion in a PR. Honest, multi-seed reporting first.
+Cross-modal plasticity benchmark of Hypneum Lab. The B-1, B-2 and B-3
+thresholds were fixed in a local, git-dated specification on 2026-04-20.
+The OSF amendment drafts were never filed, and DOI
+10.17605/OSF.IO/Q6JYN belongs to dream-of-kiki. See README.md for
+current verdicts and the distinction between historical measurements and
+the later non-learning regime. Honest, multi-seed reporting first.
 
 ## Set up and run
 

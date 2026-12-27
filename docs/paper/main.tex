@@ -11,14 +11,15 @@
 %   pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 
 \documentclass{article}
-\usepackage{tmlr}              % TMLR style — under review (flip to [accepted] post-acceptance)
+\usepackage[preprint]{tmlr} % TMLR layout with author details for this unsubmitted draft
+\lhead{Unsubmitted working draft}
 
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{url}
 
-\title{bouba\_sens: A Pre-Registered Benchmark for Cross-Modal
+\title{bouba\_sens: A Benchmark for Cross-Modal
        Plasticity under Critical-Period Constraints}
 
 \author{%
@@ -33,72 +34,28 @@
 \maketitle
 
 \begin{abstract}
-We introduce \texttt{bouba\_sens}, a pre-registered benchmark
-measuring three invariants of cross-modal plasticity --- B-1
-(congenital-blindness T1/T2 gap, \citealp{cohen1999period, sadato2002critical, collignon2013impact}), B-2
-(informational migration under lesion, Me3 delta), and B-3
-(perceptive/proprioceptive structural asymmetry, bouba/kiki) ---
-across five worlds (Gaussian, XOR, Sinusoid, Studyforrest mock,
-real MIT-BIH ECG) and \textbf{two real bridges with opposite
-real/synthetic modality splits}. The Studyforrest bridge (OpenNeuro
-ds000113) carries real gravity and tactile/label channels and real
-physiology in the force channel (mislabelled in the first cache,
-corrected and recomputed in \S(d), issue~\#74),
-while audio and vision are annotation-derived proxies. The CC-film
-bridge (Big Buck Bunny, CC-BY 3.0) inverts this: audio (log-mel),
-vision (frames), and labels (shot-cuts) are real perceptual signal,
-while tactile, gravity, and force are synthetic (a film has no
-proprioception).
-Thresholds $(0.05, 0.10, 0.02)$ were frozen in a git-dated
-design specification (2026-04-20) before the evaluation campaign;
-no bouba\_sens hypothesis is registered on OSF. Across 9 grids
-(150 cells each, 5 seeds $\times$ 5
-modalities $\times$ 2 timings $\times$ 3 SNR labels; the three SNR
-labels were near-replicates, see ADR-0020) and 19 ADRs, we
-report: (i) B-3 passes on magnitude only (median max off-diagonal
-$= 0.109$--$0.125$, $5.5$--$6.3\times$ threshold, 5/5 seeds); a
-null-model partition control places the pre-registered
-perceptive/proprioceptive partition at the 44--72th percentile of
-random alternatives, and the magnitude tracks per-modality
-entropy, so the original ``architectural property'' reading of
-B-3 is withdrawn (ADR-0014, ADR-0015); the $0.02$ threshold itself
-was never compared with a null, and an independent binomial null at
-the production probe size invalidates the reading of the bare
-exceedance of $0.02$, so no compatibility or rejection verdict on
-B-3 is established before a paired calibration of the median (same
-probe for the five queries, shared seeds and worlds; ADR-0021) ---
-B-3 is reported as an uncalibrated magnitude; with a corrected
-linear probe and a preregistered paired block null, B-3 v2 rejects
-symmetry, but this is an asymmetry built into the worlds (unequally
-informative modalities), not a lesion effect: the preregistered
-criterion is met, H0 was ill-posed, and the residual after removing
-the query-modality effect is at the null level (ADR-0023);
-(ii) B-1 does not survive multi-seed validation --- the
-single-seed $+0.0125$ peak (Sprint 10) inverts to $-0.0250$ on
-the canonical seed and yields a 10-seed sign-test $p=0.62$
-(chance); pre-registered subgroup replication on $N=10$ new seeds
-fails at Bonferroni $\alpha=0.025$ (ADR-0019) --- B-1 is below
-the noise floor; (iii) B-2 does not exceed threshold under any
-configuration (ADR-0019). The earlier ``Kraskov and MINE agree at
-zero'' reading is withdrawn as an independent agreement, because the
-1-D mean-pooled probe pinned MINE to exactly $0.000$ on every seed;
-re-estimating with Kraskov, adaptive binning, and MINE on the full
-896-D probe, with a measured effective dimension $D \approx 12$
-replacing the ``probe batch $\geq 128$'' heuristic by an
-estimator-aware $N \gtrsim f(D)$ criterion, no estimator crosses
-$+0.10$ on any seed on the Gaussian reference or on the CC-film
-bridge; on the Studyforrest bridge the measurement is not conclusive
-(single-class probe, issue~\#77; a stratified rerun does not pass
-the learning gate; Section~\ref{sec:limitations-e1e2}). An earlier version of this paper
-claimed that a frozen mux with hard transducer gating is the
-minimal configuration that qualitatively reproduces the Amedi
-T1/T2 asymmetry; that claim rested on the single-seed B-1 pattern
-and is withdrawn together with it. \texttt{bouba\_sens} is released at
-\url{https://git.saillant.cc/hypneum-lab/bouba_sens}
-(tag \texttt{v0.5.9}, ADRs 0001--0021) as a reusable instrument for
-stress-testing cross-modal architectures under git-dated
-pre-registration; the B-1 retraction (ADR-0019) constitutes a
-portable multi-seed validation protocol for future benchmarks.
+We introduce \texttt{bouba\_sens}, a benchmark for three
+locally preregistered hypotheses about cross-modal plasticity:
+B-1 (a congenital versus late-lesion gap), B-2 (post-lesion
+information migration), and B-3 (perceptive/proprioceptive
+asymmetry). Their numerical thresholds were fixed in a
+git-dated specification on 2026-04-20; no \texttt{bouba\_sens}
+hypothesis is registered on OSF. The benchmark examines three
+synthetic worlds and two bridges with complementary real-signal
+channels. Earlier analyses reported a positive single-seed B-1
+peak and an apparent B-2 migration peak. The B-1 peak did not
+survive multi-seed validation (sign test $p=0.62$; ADR-0019),
+and per-seed analysis found the B-2 peak was zero at every seed
+(ADR-0017). A later audit found that the default network does not
+learn the task. B-1 and B-2 measurements in that regime are
+therefore non-tests or not measurable, not evidence about a
+learning agent (ADR-0024). For B-3, an earlier probe found an
+asymmetry attributable to unequal information across modalities,
+not to lesion effects. In a separate preregistered test with a
+learning network, the lesion-by-query interaction was not detected
+($p=0.49$); the query-modality effect was built into the world
+(2026-10-27 decision). The manuscript retains these distinctions
+and documents the limits on interpreting historical results.
 \end{abstract}
 
 % ==================================================================
@@ -139,7 +96,8 @@ reproduces both properties simultaneously.
 \label{sec:contribution}
 
 \texttt{bouba\_sens} encodes these two intuitions as three
-pre-registered quantitative invariants (Table~\ref{tab:invariants})
+locally preregistered quantitative hypotheses, operationalized by
+the measurements in Table~\ref{tab:invariants}
 and runs them against a frozen 9-grid evaluation campaign
 (150 cells each, 5 seeds $\times$ 5 modalities $\times$ 2
 timings $\times$ 3 SNR labels). All three thresholds were frozen in the
@@ -153,11 +111,11 @@ made anywhere in this paper.
 
 \begin{table}[t]
   \centering
-  \caption{The three invariants and their pre-registered thresholds.}
+  \caption{The three locally preregistered hypotheses, measurements, and thresholds.}
   \label{tab:invariants}
   \begin{tabular}{lllr}
     \toprule
-    Invariant & Measurement & Threshold & Biological analogue \\
+    Hypothesis & Measurement & Threshold & Biological analogue \\
     \midrule
     B-1 & \texttt{me7 = me1(T1) - me1(T2)} & $>0.05$ & Amedi congenital advantage \\
     B-2 & \texttt{me3\_delta = MI\_post - MI\_pre} & $>0.10$ & Informational migration \\
@@ -170,8 +128,8 @@ made anywhere in this paper.
 
 Section~\ref{sec:architecture} defines the five
 \texttt{WorldSimulator} implementations and the architecture that
-consumes them. Section~\ref{sec:invariants} details the three
-invariants. Section~\ref{sec:results} reports the main grid
+consumes them. Section~\ref{sec:invariants} defines the three
+hypothesis measurements. Section~\ref{sec:results} reports the main grid
 verdicts. Section~\ref{sec:mechanism} records the
 \texttt{constellation\_lock\_after} mechanism and its empirical
 recovery pattern, including the Sprint-17 retraction.
@@ -215,7 +173,8 @@ $\theta$-replay FIFO buffer (see \texttt{src/bouba\_sens/loop.py}).
   \centering
   \caption{The five \texttt{WorldSimulator} implementations.}
   \label{tab:worlds}
-  \begin{tabular}{lllll}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llll}
     \toprule
     World & Latent structure & Temporal & Source \\
     \midrule
@@ -294,7 +253,7 @@ numbers are in Appendix~\ref{app:world}. This audit forms the
 
 % ==================================================================
 
-\section{Invariants}
+\section{Hypotheses and measurements}
 \label{sec:invariants}
 
 \subsection{B-1 (Me7) --- congenital gap}
@@ -338,6 +297,13 @@ trio yields a $5 \times 5$ matrix $P$;
 
 \section{Main results: unlocked grids}
 \label{sec:results}
+\paragraph{Status of this historical campaign (PI decision 2026-11-07).}
+The results in this section came from the default argmax regime.
+The later audit found that the network does not learn the task
+(ADR-0024). These measurements do not establish B-1, B-2 or B-3 in
+a learning agent. The subsequent B-1 retraction, B-2 requalification
+and B-3 learning-network result are summarized in
+Section~\ref{sec:sprint14} and the limitations.
 
 \subsection{Within-synthetic-cluster (ADR-0005)}
 \label{sec:within-cluster}
@@ -357,9 +323,9 @@ trio yields a $5 \times 5$ matrix $P$;
   \end{tabular}
 \end{table}
 
-\textbf{Verdict}: B-3 PASS 3/3 ($\sim 7\times$ threshold);
-B-1 directionally falsified (3/3 FAIL, 1 world has the correct
-sign); B-2 under-threshold 3/3.
+\textbf{Historical thresholds.} B-3 exceeded its threshold in
+all three worlds, while B-1 and B-2 fell below theirs. The learning
+and null-model checks above limit the interpretation of these counts.
 
 \subsection{Out-of-cluster mock (ADR-0008)}
 
@@ -419,8 +385,13 @@ asymmetry.
 
 % ==================================================================
 
-\section{Mechanism: plasticity lock recovers B-1 directionally}
+\section{Historical mechanism exploration: plasticity lock and B-1}
 \label{sec:mechanism}
+\paragraph{Status.} These mechanism results are historical
+measurements from the default non-learning regime (ADR-0024).
+The single-seed B-1 interpretation was later retracted after the
+10-seed test (ADR-0019). They do not establish a mechanism for
+cross-modal plasticity in a learning network.
 
 \subsection{Design}
 
@@ -476,8 +447,8 @@ nerve-wml v1.7.0, CPU); the aggregates are committed under
 \texttt{reports/}. The April values differed by up to one quantum
 ($1/160 = 0.00625$) on B-1; see issue~\#35. The last row of
 these two tables is the Studyforrest block run without the real data
-(mock; labelled ``real ECG'' before 2026-10-29). All verdicts are unchanged: B-1 and B-2 fail, B-3 passes in
-every world. The AR(1) mock text of Section~\ref{sec:results} follows the same
+(mock; labelled ``real ECG'' before 2026-10-29). This regeneration preserved the historical threshold counts. It did not
+validate the proposed mechanisms. The AR(1) mock text of Section~\ref{sec:results} follows the same
 block. Not regenerated: the MIT-BIH ECG numbers (B-3 $0.4453$,
 $22.3\times$, B-1 $-0.0062$, B-2 $+0.0111$; ADR-0009), which come from
 a world with no block in \texttt{reproduce\_paper\_v01.sh}, and the
@@ -503,21 +474,11 @@ Three regimes emerge from the $4 \times 2$ matrix
         response space; the lock cannot induce a T1/T2 differential.
 \end{enumerate}
 
-Zero of four worlds shows the pre-registered pattern
-($\mathrm{me7} > 0.05$). The lock acts like a low-pass filter on
-the T1/T2 difference --- it keeps $\mathrm{me7}$ within a few
-quanta of $0$ in every world, regardless of initial sign. The B-2 side-effect
-on Gaussian (flip to $-0.0092$) is the architecturally correct
-behaviour of a critical-period model --- a frozen constellation
-cannot re-route information --- but does not help B-1 meet its
-threshold.
-
-\textbf{Scientific upshot.} The simple single-parameter lock
-falsifies the naive ``lock $=$ Amedi advantage'' story. The
-\texttt{plasticity\_step} mechanism is \emph{necessary} to express
-a T1/T2 asymmetry but not \emph{sufficient} to reproduce the
-pre-registered congenital advantage on any of the four synthetic
-worlds at this parameterisation.
+None of these four settings reached the proposed B-1 threshold
+($\mathrm{me7}>0.05$). On Gaussian, the B-2 estimate changed to
+$-0.0092$. Since the default network did not demonstrate learning
+(ADR-0024), the lock comparison cannot establish either a necessary
+mechanism for adaptation or the absence of a congenital advantage.
 
 \subsection{Extension to 4.5-modal real biological bridge (ADR-0012)}
 \label{sec:bridge}
@@ -612,21 +573,14 @@ erratum above, issue~\#45) and the extraction refuses a misaligned set.
   \end{tabular}
 \end{table}
 
-The 4.5-modal real bridge is the first world-condition pair where
-the lock produces a positive B-1 (in the pre-registered Amedi
-direction), though still below threshold. B-3 attenuates from the
-ECG $22.3\times$ down to $5.1$--$6.2\times$ --- consistent with
-Branch B of the amendment v0.5 decision rule (``PASS but
-attenuated under biological input complexity''). B-2 is measured
-with a bootstrap 95\,\% CI via the nerve-wml v1.5.3 methodology
-module: median $-0.0376$, CI $[-0.056, -0.001]$. This is the first
-world-condition pair where B-2 is robustly distinguishable from
-zero, with sign opposite the pre-registered $+0.10$ direction ---
-interpretation: multi-modal real inputs change the MI landscape
-such that lesion-phase training reduces rather than grows the
-probe-code-vs-label MI, consistent with interference rather than
-migration. B-3, however, survives the lock in 5/5 worlds ---
-further confirming its architectural-invariant status.
+In the archived 4.5-modal row the B-1 estimate with the lock
+was positive but below threshold. The historical B-2 bootstrap
+estimate was $-0.0376$ with a 95\,\% interval of $[-0.056,-0.001]$,
+opposite to the proposed direction. The unavailable inputs prevent
+a fresh check of the calculation. The B-3 statistic exceeded its
+threshold with and without the lock in all five rows. This count
+alone cannot distinguish architecture from differences in the
+information available to each modality (ADRs 0014 and 0015).
 
 \subsection{Dose-response \texttt{LOCK\_AFTER} scan --- retraction (ADR-0013, ADR-0019)}
 \label{sec:dose-response}
@@ -676,17 +630,10 @@ attenuation, not the expected amplification}.
   \end{tabular}
 \end{table}
 
-Contrary to the naive hypothesis that soft differentiability
-improves gradient flow through the critical-period signal, the
-hard-binary \texttt{CrossModalTransducer} gate appears to act as a
-\emph{noise filter}: by rejecting sub-threshold gate margins, it
-preserves the discrete T1/T2 asymmetry. Soft gating dilutes the
-signal across all 20 cross-modal pairs proportionally, reducing
-the effective signal-to-noise on the Me7 axis. This is an
-\emph{architectural constraint} on the space of mechanisms that
-could reproduce the early- vs late-onset contrast in our setup: at least one
-component of the plasticity router needs a hard phase transition,
-not a continuous gate.
+The earlier account attributed the smaller value under soft gating
+to noise filtering by the hard gate. Both estimates fall below the
+proposed threshold. Neither the unreplicated reference value nor
+the difference identifies a filtering mechanism (ADR-0019).
 
 \subsection{Gumbel tau scan (Sprint 12, ADR-0015)}
 
@@ -712,13 +659,9 @@ sigmoid recovers the hard-gate behaviour.
   \end{tabular}
 \end{table}
 
-\textbf{No Gumbel tau recovers the hard peak.} B-1 plateaus at
-$\sim +0.006$ across 1.5 decades and collapses to $0$ at the
-extremes. The hard gate is \emph{not a limit} of the Gumbel family
---- it is a qualitatively distinct routing regime. The discrete
-$\mathtt{gate[\mathrm{src}]} < 0.1 \wedge \mathtt{gate[\mathrm{dst}]} > 0.3$
-threshold produces a phase-transition in information routing that
-no continuous sigmoid approximates. An apparent positive
+All five B-1 values fall below the historical hard-gate
+estimate, itself withdrawn as evidence of a mechanism. A finite
+scan cannot establish the need for discontinuous gating. An apparent positive
 B-2 at $\mathtt{tau}=0.3$ ($+0.0180$) motivated the follow-up in
 Sprint 13 (Section~\ref{sec:sprint13}) and its retraction in
 Section~\ref{sec:sprint14}.
@@ -728,9 +671,8 @@ Section~\ref{sec:sprint14}.
 
 A finer tau grid $\{0.20, 0.25, 0.35, 0.40\}$ around the Sprint 12
 anomaly (Table~\ref{tab:finer-tau}) and an orthogonal codebook-
-freeze experiment (Table~\ref{tab:codebook-freeze}) motivate the
-mechanistic reading that three plasticity components carry
-distinct load-bearing roles.
+freeze experiment (Table~\ref{tab:codebook-freeze}) originally
+motivated a mechanistic interpretation that was subsequently withdrawn.
 
 \begin{table}[ht]
   \centering
@@ -751,7 +693,7 @@ distinct load-bearing roles.
 
 \begin{table}[ht]
   \centering
-  \caption{Codebook-freeze destroys the B-1 peak.}
+  \caption{Historical B-1 estimates with and without a codebook lock.}
   \label{tab:codebook-freeze}
   \begin{tabular}{lrrr}
     \toprule
@@ -763,13 +705,10 @@ distinct load-bearing roles.
   \end{tabular}
 \end{table}
 
-The shared 64-entry PSK alphabet must stay \emph{plastic} during
-Phase 2 for the Amedi signal to survive --- the opposite of the
-nerve-wml\#5 prior hypothesis. The load-bearing roles are:
-mux constellation preserves the T1/T2 asymmetry (Sprint 10 peak),
-the transducer gate filters gate noise (hard $>$ soft,
-Sprints 11--12), and the codebook must stay plastic (freezing it
-destroys the peak, Sprint 13b).
+The original account assigned distinct roles to the mux, the
+gate and the codebook. The codebook comparison used the same
+single-seed reference as Sprint 10. Its failure to replicate leaves
+these proposed roles unresolved.
 
 \subsection{Per-seed retraction and phase-transition null (Sprint 14, ADR-0017)}
 \label{sec:sprint14}
@@ -787,18 +726,16 @@ The grid-median $+0.0180$ reported in
 Section~\ref{sec:sprint13} arose from
 \texttt{me9\_bootstrap} resampling a near-zero delta distribution
 (kNN-Kraskov quantisation); the headline was bootstrap smoothing,
-not a migration signal. B-1 at $\mathtt{tau}=0.30$ is only weakly
-robust (3/5 seeds at $+0.0125$, 2/5 at $-0.0063$, mean $+0.005$,
+not a migration signal. B-1 at $\mathtt{tau}=0.30$ varies across
+seeds (3/5 seeds at $+0.0125$, 2/5 at $-0.0063$, mean $+0.005$,
 none passing the $0.05$ threshold).
 
-\textbf{14b --- codebook entropy is the wrong observable.}
+\textbf{14b --- codebook entropy does not separate these grids.}
 Median-over-cells codebook entropy is $4.1545$ nats for both
 LOCK=100 (peak) and LOCK=100+CBFREEZE (no peak) grids --- the two
-are indistinguishable at this resolution. The Sprint 13b outcome
-stands, but its mechanistic story is softened: the codebook must
-stay plastic, yet its role is not captured by the entropy scalar.
-A finer observable (per-entry drift, pair-wise $L_2$) is declared
-follow-up for paper v0.2.
+are indistinguishable at this resolution. The common median cannot identify a causal role for codebook
+plasticity. Resolving any such role would also require a reproducible
+B-1 contrast and an agent that learns.
 
 \textbf{14c --- phase-transition schedule falsified.}
 LOCK=100 + HARD$\to$GUMBEL-$\mathtt{tau}$-$0.30$ at step 200 gives
@@ -809,13 +746,25 @@ observed in prior single-mode runs, suggesting the mode switch at
 the P1/P2 boundary introduces destructive interference between
 the regimes.
 
-\textbf{Sprint 10--14 synthesis.} The only configuration that
-produces a positive B-1 peak of practical significance on the
-4.5-modal real bridge remains \textbf{LOCK=100 + HARD transducer}
-($+0.0125$ grid, 3+/5 seeds positive), from Sprint 10. Every
-compound attempted since has preserved, weakened, or destroyed it.
-B-2 is never robustly positive; B-3 is always positive and
-architecturally invariant regardless of P1/P2 manipulations.
+\textbf{Sprint 10--14 synthesis (historical snapshot).} The
+single-seed Sprint 10 grid reported a B-1 value of $+0.0125$ for
+LOCK=100 with a hard transducer on the 4.5-modal bridge. This did
+not survive the later multi-seed test: the 10-seed sign test gave
+$p=0.62$, and the preregistered subgroup replication lost both
+comparisons (ADR-0019). It is a retracted historical observation,
+not a practical effect or mechanism. The apparent B-2 peak at
+$\tau=0.30$ was zero at all five seeds after per-seed
+re-aggregation (ADR-0017, \S14a). The earlier B-3 magnitude and
+partition interpretation do not establish an architectural
+invariant (ADRs 0014, 0015, 0021--0023). The later default-regime
+audit (ADR-0024, accepted 2026-10-26) found that the network does
+not learn the task; its B-1 and B-2 measurements are therefore
+non-tests or not measurable. The 2026-11-07 decision reports B-1
+as non-test and B-2 as non-test or not measurable. In a separate
+learning-network test, the preregistered lesion-by-query interaction
+was not detected ($p=0.49$), and no lesion-driven asymmetry was
+found (PI decision 2026-10-27). These results do not support the
+earlier B-1 mechanism or an architectural B-3 invariant.
 % Erratum 2026-11-08 (ADR-0019; README item 14): the sentence below
 % was the paper's central empirical claim; it rested on the
 % single-seed B-1 peak (+0.0125) and is withdrawn after multi-seed
@@ -851,30 +800,19 @@ out of scope for v0.1 and is declared explicitly in ADR-0007.
 \subsection{Scope of the lock mechanism}
 
 \texttt{constellation\_lock\_after} freezes the $[64, 2]$ PSK
-constellation. Sprints 11--13
-(Sections~\ref{sec:sprint13}) map the effect of compounding two
-more plasticity controls --- \texttt{transducer\_gating} $\in
-\{\mathrm{hard}, \mathrm{gumbel}\}$ and
-\texttt{codebook\_lock\_after} --- and show that the three
-components are \emph{not} interchangeable: mux lock preserves the
-B-1 peak, hard transducer gate acts as a noise filter
-(qualitatively irreducible to any Gumbel sigmoid), and codebook
-plasticity is \emph{essential} --- freezing it destroys the Amedi
-signal. A finer-grained model of individual transducer gates
-(nerve-wml\#5 per-modality schedules) remains declared follow-up
-for paper v0.3.
+constellation. Sprints 11--13 also varied the transducer gate and
+codebook lock. The initial explanation depended on a B-1 contrast
+that did not replicate. The grids therefore cannot establish
+whether gating filtered noise or codebook plasticity was necessary.
 
 \subsection{Me3 estimator: Kraskov vs.\ MINE (Sprint 17)}
 \label{sec:limitations-estimator}
 
-The limitation announced in earlier drafts --- that B-2
-sub-threshold may be a Kraskov artefact rather than a null --- is
-resolved by Sprint 17 with a side-by-side
-MINE~\citep{belghazi2018mine} Donsker-Varadhan replication on the
-Sprint 10 peak grid (\texttt{runs/v05\_dr\_lock100}, LOCK=100 +
-HARD, the only B-1-positive configuration). Cross-cell pooling
-($N = 480$ per seed, 30 cells each) brings both estimators above
-their convergence minima.
+Sprint 17 compared Kraskov with the Donsker--Varadhan estimate
+from MINE~\citep{belghazi2018mine} on the Sprint 10 grid
+(\texttt{runs/v05\_dr\_lock100}, LOCK=100 + HARD).
+Pooling 30 cells gave $N = 480$ per seed. The estimator comparison
+cannot remedy the learning failure.
 
 \begin{table}[ht]
   \centering
@@ -970,9 +908,8 @@ Re-estimating B-2 $= \mathrm{MI}_{\mathrm{post}} -
 
 Feeding MINE the full-dimensional probe, i.e.\ the hypothesis that
 migration is present but the 1-D probe hides it, does not surface a
-positive B-2 (mean $-0.038$, CI brackets zero). The B-2 verdict stays
-Null, now without the spurious MINE-1-D agreement and with the richer
-probe explicitly ruled out as a rescue.
+positive B-2 (mean $-0.038$, CI brackets zero). The full-probe estimate is below
+threshold in this run. It does not settle B-2 on a learning network.
 
 \paragraph{(c) Independent full-probe replication.}
 A second runner (\texttt{scripts/spikes/e1\_b2\_full\_sonde.py},
@@ -1002,8 +939,8 @@ probe:
 MINE on the full probe is no longer pinned to $0$: it varies per seed
 ($-0.008$ to $+0.120$), confirming that the exact $0.000$ of the 1-D
 mean-pool was a probe-shape artefact. Only seed 3 ($+0.120$) crosses
-$+0.10$ (1/5 seeds); the MINE-full mean is $+0.031$ and the verdict
-stays Null. Adaptive binning collapses on the 896-D probe ($-3$ to
+$+0.10$ (1/5 seeds); the MINE-full mean is $+0.031$ and remains below
+threshold in this regime. Adaptive binning collapses on the 896-D probe ($-3$ to
 $-25$ bits), as the $N \gg (\#\mathrm{bins})^D$ argument predicts.
 
 \emph{Caveat.} The Gaussian runs above were executed first because the
@@ -1191,12 +1128,10 @@ the table.
   \end{tabular}
 \end{table}
 
-The verdict is B-2 Null, as on the Gaussian world, now under real
-perceptual stimuli. No estimator reaches the $+0.10$ threshold; MINE-1-D is
-pinned at the Donsker-Varadhan floor; full-probe MINE is null
-($-0.003$); binning brackets zero. The only interval excluding zero is
-Kraskov's, and it does so on the negative side ($-0.032$): MI does not
-increase after the lesion.
+No mean estimate reaches the $+0.10$ threshold. The only interval
+excluding zero is Kraskov's, on the negative side ($-0.032$).
+These descriptive statistics cannot identify migration in a
+learning agent.
 
 \emph{Scope: a different trade-off, not a Studyforrest replacement.}
 CC-film gains the perceptual core that the Studyforrest bridge lacked
@@ -1205,14 +1140,12 @@ Studyforrest biological anchoring entirely (no subject, physio, or
 head motion) and has synthetic proprioception, the exact inverse of
 (d). Read together, (d) contributes real proprioception and biological
 grounding with proxy audio-visual input, while (e) contributes real
-audio-visual input with synthetic proprioception. B-2 is Null on the
-CC-film bridge and on the Gaussian reference world. On the
-Studyforrest bridge it is not conclusive: the contiguous probe holds
-a single class (issue~\#77) and the stratified probe does not pass the
-learning gate (\S(d)). The earlier conclusion that the null does not
-depend on which half of the modality set carries real signal is
-therefore no longer supported, since only one real bridge gives an
-informative measurement.
+audio-visual input with synthetic proprioception. The Gaussian and CC-film estimates come
+from the default regime that failed the learning check. On
+Studyforrest the contiguous probe contains one class (issue~\#77)
+and the stratified probe fails the learning check (\S(d)).
+These measurements cannot resolve whether B-2 depends on which
+modalities carry real signals.
 
 \paragraph{Qualification: SNR (ADR-0020).} The E1/E2 spike runners do
 not use the three-label SNR factor of the 150-cell grids. According to
@@ -1334,12 +1267,10 @@ the effect robust across 25 languages and ten writing systems;
 \citet{sidhu2018five} review five candidate mechanisms, including
 learned ones (statistical co-occurrence, language patterns), and
 conclude that current evidence does not pinpoint any particular
-mechanism. Our B-3 invariant formalises a modality asymmetry, which
+mechanism. Our B-3 hypothesis formalises a modality asymmetry, which
 that review does not describe, as the max
-off-diagonal magnitude of the 5-modality perf matrix. Its
-$5$--$6\times$ threshold pass across every grid in this paper,
-independent of all Phase-1/Phase-2 controls, is a magnitude result
-only: the partition null model and the structural-ceiling lemma
+off-diagonal magnitude of the 5-modality perf matrix. Exceeding the threshold measures magnitude
+only. The partition null model and the structural-ceiling lemma
 (ADR-0014, ADR-0015) show that it tracks per-modality entropy and
 does not support a hard-wired perceptive/proprioceptive mapping.
 Bouba/kiki is therefore a motivating analogue for B-3, not a
@@ -1486,9 +1417,9 @@ $\ln 4 = 1.386$ and the full-network accuracy and Me1 at 4-class chance
 (0.25--0.29) on every grid checked, historical ones included (ADR-0024).
 The argmax leaves only a label-agnostic bridge gradient of order
 $10^{-6}$, which Adam rescales into drift that collapses the code
-channel. Every B-1, B-2 and B-3 result of this paper, and every
-plasticity-mechanism result, was measured in this regime. They are
-requalified accordingly: they are not evidence for or against
+channel. The original B-1, B-2, B-3 and mechanism grids used this regime.
+The later learning-network control is separate. The original grids
+are not evidence for or against
 cross-modal plasticity in an agent that performs the task. All
 numbers are left as reported.
 
@@ -1498,26 +1429,21 @@ for releases up to v0.5.9: the modality encoders and the integration
 head were initialised from the unseeded global PyTorch generator, so
 two runs of a cell started from different weights (issue \#35).
 Every grid cited in Sections~\ref{sec:results}--\ref{sec:sprint14}
-was produced by that unseeded pipeline. Its numbers are reproducible
-in distribution across seeds, not byte for byte. A re-run of
-\texttt{scripts/reproduce\_paper\_v01.sh} with the seeded CLI is
-under way and will be reported in the next revision.
-\texttt{scripts/reproduce\_paper\_v01.sh} (Sprint 16) regenerates
-every grid cited in Sections~\ref{sec:results}--\ref{sec:sprint14}
-from the tagged repository; total compute budget
-$\approx 8$\,h on an M3 Ultra.
+was produced by that unseeded pipeline. The dated notes above identify the grids re-run with the seeded CLI.
+The missing real-bridge tensors prevent a full reproduction.
 
-\paragraph{Erratum (2026-10-28).} The previous sentence does not hold
+\paragraph{Erratum (2026-10-28).} The Sprint 16 reproduction
+script cannot regenerate the results
 for the 17 real-data blocks computed on the 4.5-modal Studyforrest
 bridge (Sections~\ref{sec:bridge}--\ref{sec:sprint14}): their input tensors
 are lost and the public data cannot rebuild them. Their numbers are
 kept as historical results (erratum in Section~\ref{sec:bridge}).
 
 \paragraph{Pre-registration fidelity.}
-The git-dated design specification (2026-04-20) locks the three
-thresholds $(0.05, 0.10, 0.02)$; they do not change across
-ADRs 0004 through 0021. No bouba\_sens hypothesis is registered on
-OSF: registration \texttt{10.17605/OSF.IO/Q6JYN} covers
+The git-dated design specification (2026-04-20) records the three
+thresholds $(0.05, 0.10, 0.02)$. This is a local, version-controlled
+registration, not an OSF registration. No bouba\_sens hypothesis is
+registered on OSF: registration \texttt{10.17605/OSF.IO/Q6JYN} covers
 dream-of-kiki H1--H4 only. Every decision (verdict, retraction, scope
 narrowing) is recorded inline in a dated ADR with the grid commit
 and aggregate artefact path, cross-referenced in
@@ -1531,8 +1457,9 @@ Sprint 10--17 hyperparameter additions
 amendment is \emph{additive}; no threshold or metric math changes.
 
 \paragraph{Release.}
-This paper is released as an arXiv preprint with a companion
-Zenodo DOI on the tagged code release. The pre-registered
+This paper draft has not been submitted to a journal or released as
+an arXiv preprint. The repository status records the TMLR track as
+blocked pending review. The pre-registered
 retraction (Section~\ref{sec:sprint14}, ADR-0017) is presented
 openly rather than hidden: we consider honest null and partial
 results a feature of the pre-registration protocol, not a

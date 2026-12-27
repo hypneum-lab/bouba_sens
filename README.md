@@ -11,7 +11,7 @@ force) reorganises itself when one sensory channel is lost or degraded —
 inspired by the cross-modal cortical recruitment observed in congenital and
 late blindness (Amedi 2007, Merabet 2010, Heimler & Amedi 2020).
 
-## Three testable invariants
+## Three locally registered hypotheses
 
 - **B-1 — Congenital gap:** lesion pre-training yields better adaptation than
   lesion post-convergence.
@@ -21,7 +21,31 @@ late blindness (Amedi 2007, Merabet 2010, Heimler & Amedi 2020).
   produces a quantitatively different plastic response than losing
   gravity/force.
 
-## 2026-05-11 update — Q3+ FINAL Retract, TMLR submission BLOCKED
+## Current scientific reading (2026-12-26)
+
+The thresholds for B-1, B-2 and B-3 were fixed in a local,
+git-dated specification on 2026-04-20. The amendments in
+docs/osf/ were never filed. OSF DOI 10.17605/OSF.IO/Q6JYN
+belongs to dream-of-kiki and covers its H1–H4 hypotheses.
+
+- **B-1:** the Sprint 10 single-seed peak was retracted after the
+  10-seed test (sign test p = 0.62; ADR-0019). The later audit
+  found the default network does not learn, so its B-1 measurements
+  are non-tests in that regime (ADR-0024).
+- **B-2:** the apparent tau=0.30 migration peak was zero at all
+  five seeds on re-aggregation (ADR-0017). The default non-learning
+  regime makes the later B-2 measurements non-tests or not measurable
+  (ADR-0024).
+- **B-3:** the old magnitude and partition result do not establish an
+  architectural invariant. In a separate, learning-network test, the
+  lesion-by-query interaction was not detected (p = 0.49) and no
+  lesion-driven asymmetry was found (PI decision 2026-10-27).
+
+The entries below retain their dates and describe earlier snapshots.
+
+## Historical status and errata through 2026-11-07
+
+
 
 **§5.5 B-1 dose-response signature requires reformulation.** The
 N9 Q3+ 10-seed re-run with the correct test (quadratic regression

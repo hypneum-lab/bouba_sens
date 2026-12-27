@@ -11,7 +11,7 @@ plasticity phenomenon, developed under the **GENIAL framework** at
 tactile, gravity, force) reorganises itself when one channel is lost
 or degraded.
 
-Three invariants pre-registered **locally** (git-dated design spec
+Three hypotheses with thresholds registered **locally** (git-dated design spec
 2026-04-20, commit `87f723f`; `docs/osf/` amendments v0.4–v0.6 were
 never filed on OSF — `10.17605/OSF.IO/Q6JYN` is dream-of-kiki H1–H4
 only, issue #20):

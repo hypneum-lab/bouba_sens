@@ -1,7 +1,7 @@
 # bouba_sens: A Pre-Registered Benchmark for Cross-Modal Plasticity under Critical-Period Constraints
 
 **Authors.** Clément Saillant (Hypneum Lab).
-**Version.** Paper v0.1 — submit-ready draft
+**Version.** Paper v0.1 — archived draft, superseded 2026-12-26
 **Date.** 2026-04-22
 **Companion artefacts.**
 - Repository : `github.com/hypneum-lab/bouba_sens` (tag `v0.5.4`)
@@ -9,11 +9,12 @@
 - Pre-registration : OSF `10.17605/OSF.IO/Q6JYN` (locked 2026-04-19, amendment v0.6 2026-04-22)
 - ADRs : `docs/adr/0004..0017` record every verdict, retraction, and scope change inline with its grid commit.
 
-> **Superseded draft (note added 2026-10-25).** The LaTeX manuscript
-> `main.tex` is the manuscript of record. The OSF pre-registration
-> statements below are inaccurate: B-1/B-2/B-3 are pre-registered
-> locally (git-dated, 2026-04-20), not on OSF; the "load-bearing"
-> reading of B-3 is withdrawn and B-3 is an uncalibrated magnitude.
+> **Superseded draft (status clarified 2026-12-26).** This Markdown
+> draft preserves earlier claims, including the incorrect OSF attribution
+> and superseded B-1/B-2/B-3 interpretations. Do not use its body as the
+> current scientific account. See the current verdicts and registration
+> record in README.md and the LaTeX manuscript. The historical body below
+> contains superseded preregistration and scientific-status statements.
 > See `README.md` § Erratum (issues #20, #21, #22).
 
 ---

@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code, Aider, Cursor, etc.) working in this
 
 ## Project
 
-`bouba_sens` — TMLR-track benchmark for the bouba/kiki cross-modal plasticity phenomenon, developed under the **GENIAL framework** at **Hypneum Lab**. Studies how a 5-modality agent (audio, vision, tactile, gravity, force) reorganises after channel loss/degradation. Three invariants B-1/B-2/B-3 pre-registered locally (git-dated design spec 2026-04-20; `docs/osf/` amendments never filed on OSF — `10.17605/OSF.IO/Q6JYN` is dream-of-kiki H1–H4 only). HEAD v0.5.11, 32 ADR files (0001–0027, see `docs/adr/README.md`).
+`bouba_sens` — TMLR-track benchmark for the bouba/kiki cross-modal plasticity phenomenon, developed under the **GENIAL framework** at **Hypneum Lab**. Studies how a 5-modality agent (audio, vision, tactile, gravity, force) reorganises after channel loss/degradation. Three hypotheses B-1/B-2/B-3 with thresholds registered locally (git-dated design spec 2026-04-20; `docs/osf/` amendments never filed on OSF — `10.17605/OSF.IO/Q6JYN` is dream-of-kiki H1–H4 only). HEAD v0.5.11, 32 ADR files (0001–0027, see `docs/adr/README.md`).
 
 ## Tech stack
 

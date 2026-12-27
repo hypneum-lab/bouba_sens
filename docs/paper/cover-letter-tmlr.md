@@ -1,3 +1,9 @@
+> **Status notice (2026-12-26).** This is an unsubmitted cover-letter
+> draft and is not aligned with the current scientific verdicts. The
+> repository records TMLR submission as blocked. Do not use this draft
+> as a description of a current submission. See README.md and main.tex
+> for the current B-1/B-2/B-3 status and registration record.
+>
 # Cover Letter — TMLR submission
 
 **Manuscript title.** *bouba_sens: A Pre-Registered Benchmark for
