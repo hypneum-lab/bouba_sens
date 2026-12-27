@@ -44,7 +44,7 @@ hypothesis is registered on OSF. The benchmark includes three
 synthetic worlds, a synthetic Studyforrest mock, and an MIT-BIH ECG
 world using real ECG. Separate bridge analyses use Studyforrest and
 CC-film data with complementary real-signal channels. Earlier analyses
-reported a positive single-seed B-1
+reported a positive seed-0 B-1
 peak and an apparent B-2 migration peak. The B-1 peak did not
 survive multi-seed validation (sign test $p=0.62$; ADR-0019),
 and per-seed analysis found the B-2 peak was zero at every seed
@@ -328,8 +328,9 @@ Section~\ref{sec:sprint14} and the limitations.
 \textbf{Historical thresholds.} B-3 exceeded its threshold in
 all three worlds, while B-1 and B-2 fell below theirs. These
 historical counts do not account for the later finding that the
-default network fails the learning criterion (ADR-0024), and do not
-establish B-3 beyond the specified null-model checks (ADRs 0014--0015).
+default network fails the learning criterion (ADR-0024). They do not
+establish B-3; the null-model checks (ADRs 0014--0015) further limit
+their interpretation.
 
 \subsection{Out-of-cluster mock (ADR-0008)}
 
@@ -597,7 +598,7 @@ a single-seed run (v0.5.0 §5.5) \textbf{does not robustly reproduce}:
 pooled across 150 measurements per \texttt{LOCK\_AFTER}, the quadratic
 concavity test fails to reject the null ($p=0.19$).
 
-Pre-registered subgroup replication of 2 candidate modalities
+Prespecified subgroup replication of 2 candidate modalities
 (tactile+floor SNR and force+plus10 SNR) on $N=10$ new seeds also
 fails to reach Bonferroni-corrected significance ($\alpha=0.025$):
 tactile+floor produces $c=+2.14 \times 10^{-6}$ (sign inverted,
@@ -754,7 +755,7 @@ the regimes.
 Sprint 10 grid, based on seed 0, reported a B-1 value of $+0.0125$ for
 LOCK=100 with a hard transducer on the 4.5-modal bridge. This did
 not survive the later multi-seed test: the 10-seed sign test gave
-$p=0.62$, and the preregistered subgroup replication lost both
+$p=0.62$, and the prespecified subgroup replication lost both
 comparisons (ADR-0019). It is a retracted historical observation,
 not a practical effect or mechanism. The apparent B-2 peak at
 $\tau=0.30$ was zero at all five seeds after per-seed
@@ -1466,8 +1467,8 @@ an arXiv preprint. The TMLR benchmarks-track submission remains
 \textbf{BLOCKED} under ADR-0019 and ADR-0024; the critic-review gate
 remains open. The Sprint 10 B-1 observation was retracted after the
 multi-seed analysis (Section~\ref{sec:sprint14}, ADR-0019). We present
-that retraction openly rather than hiding it: we consider honest null and partial
-results a feature of the pre-registration protocol, not a
+that retraction openly rather than hiding it: we consider honest null and
+partial results a feature of the git-dated specification protocol, not a
 weakness to be papered over.
 
 % ==================================================================

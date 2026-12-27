@@ -44,19 +44,19 @@ belongs to dream-of-kiki and covers its H1–H4 hypotheses.
   lesion-by-query interaction was not detected (p = 0.49) and no
   lesion-driven asymmetry was found (PI decision 2026-10-27).
 
-The entries below retain their dates and describe earlier snapshots.
+The entries below retain their dates and describe snapshots earlier than this
+2026-12-26 reading. The 2026-05-11 Q3+ entry is an older snapshot; the
+status table later in this section includes decisions through 2026-11-07.
 
 ## Historical status and errata through 2026-11-07
 
 ### 2026-05-11 update — Q3+ FINAL Retract, TMLR submission BLOCKED
 
-
-
 **§5.5 B-1 dose-response signature requires reformulation.** The
 N9 Q3+ 10-seed re-run with the correct test (quadratic regression
 over LOCK_AFTER) returned **sign p = 0.62**, paired t-test
-**p = 0.28** — verdict **FINAL Retract** per the Q3 pre-registered
-decision criteria. The earlier Q3 INTERIM verdict had used a
+**p = 0.28** — verdict **FINAL Retract** per the Q3 decision criteria in the
+git-dated specification. The earlier Q3 INTERIM verdict had used a
 Jonckheere-Terpstra test which the critic v2 review correctly
 flagged as the wrong test for a non-monotone (peaked) hypothesis ;
 fixing that and adding 5 more seeds collapsed the qualitative
@@ -71,7 +71,7 @@ N≥30 confirmatory decision. Decision-of-record : ADR-0019.
 **N12 targeted subgroup replication (DONE — LOST 0/2).** Pooled-v2
 analysis surfaced two candidate subgroups — **tactile-floor** and
 **force-plus10** — at sub-threshold but consistent positive shifts.
-The pre-registered N12 replication on N=10 new seeds failed at
+The prespecified N12 replication on N=10 new seeds failed at
 Bonferroni α=0.025 for both (ADR-0019), which selected the full
 retract (Version C).
 
@@ -218,7 +218,7 @@ uncalibrated statistic until that calibration is done.
 **F2 — B-1 does not survive multi-seed validation (ADR-0019
 FINAL Retract).** The single-seed +0.0125 peak (Sprint 10,
 ADR-0013) inverts to −0.0250 on the canonical seed; 10-seed
-sign-test p=0.62 (chance); N12 pre-registered subgroup
+sign-test p=0.62 (chance); N12 prespecified subgroup
 replication LOST 0/2 at Bonferroni α=0.025. B-1 is below the
 noise floor. The Sprint 10 single-seed result is a methodological
 lesson on multi-seed validation discipline, not a reproducible
@@ -448,7 +448,7 @@ Documentary corrections only ; no value, metric or threshold changed.
    **What is true.** The claim rested on the single-seed B-1 peak
    (+0.0125, LOCK=100 + HARD, Sprint 10). Multi-seed validation gives
    -0.0250 on the canonical seed and a 10-seed sign test p = 0.62
-   (chance); the pre-registered replication on N = 10 new seeds fails
+   (chance); the prespecified replication on N = 10 new seeds fails
    at Bonferroni alpha = 0.025 (ADR-0019, FINAL Retract). **Root
    cause.** Design/statistic: a single-seed pattern was promoted to a
    headline claim before multi-seed validation (the 2026-10-25 item 3
