@@ -11,6 +11,10 @@ force) reorganises itself when one sensory channel is lost or degraded —
 inspired by the cross-modal cortical recruitment observed in congenital and
 late blindness (Amedi 2007, Merabet 2010, Heimler & Amedi 2020).
 
+![Plasticity benchmark · Task learning / Lesion response. Can the agent solve the task before a sensory channel is lost?](docs/assets/hypneum-overview.svg)
+
+[Check the learning control in each world](docs/hypneum-agent-handoff-2026-12-27.md)
+
 ## Three locally registered hypotheses
 
 - **B-1 — Congenital gap:** lesion pre-training yields better adaptation than
@@ -47,6 +51,16 @@ belongs to dream-of-kiki and covers its H1–H4 hypotheses.
 The entries below retain their dates and describe snapshots earlier than this
 2026-12-26 reading. The 2026-05-11 Q3+ entry is an older snapshot; the
 status table later in this section includes decisions through 2026-11-07.
+
+**Can the network do the job with all five channels?** With the
+[default settings](docs/adr/0024-erratum-default-regime-does-not-learn.md)
+it doesn't learn the task. Removing a channel there tells us little about
+how a trained agent adapts.
+
+In the Gaussian world the network did learn. The
+[B-3 test](docs/milestones/2026-10-27-b3-lesion-interaction-results.md)
+detected neither a lesion-by-query interaction nor an asymmetry due
+to the lesion. The mock-world result remains inconclusive.
 
 ## Historical status and errata through 2026-11-07
 

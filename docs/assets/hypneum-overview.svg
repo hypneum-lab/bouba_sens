@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="304" viewBox="0 0 1040 304" role="img" aria-labelledby="title description">
+  <title id="title">Bouba Sens · Plasticity benchmark</title>
+  <desc id="description">Task learning. Lesion response. Can the agent solve the task before a sensory channel is lost?</desc>
+  <rect x="1" y="1" width="1038" height="302" rx="22" fill="#fbfcfe" stroke="#cdd7de" stroke-width="2"/>
+  <g transform="translate(31 34) scale(1.28)"><rect width="128" height="128" rx="30" fill="#482b32"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#f7fbff" d="M16 57C13 35 32 19 51 25C73 31 51 50 61 65C76 91 47 110 27 99C9 89 24 76 16 57Z"/>
+    <path fill="#ffb478" d="M91 15 94 46 114 37 102 61 118 77 96 76 92 108 80 78 68 82 75 61 65 42 81 45Z"/>
+  </g></g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="231" y="61" fill="#934019" font-size="21" letter-spacing="1.7" font-weight="bold">BOUBA SENS</text>
+    <text x="229" y="117" fill="#12293d" font-size="42" font-weight="bold">Plasticity benchmark</text>
+    <g font-size="27" fill="#12293d">
+      <circle cx="242" cy="171" r="8" fill="#934019"/><text x="263" y="180">Task learning</text>
+      <rect x="611" y="163" width="16" height="16" rx="3" fill="#934019"/><text x="640" y="180">Lesion response</text>
+    </g>
+    <path d="M32 218 H1008" stroke="#cdd7de" stroke-width="1.5"/>
+    <text x="34" y="268" font-size="25" fill="#19344a">Can the agent solve the task before a sensory channel is lost?</text>
+  </g>
+</svg>
